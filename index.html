@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio del Sole – Gioielli artigianali in filo di rame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Colori e font: cambiali qui ---------- */
+  :root {
+    --sfondo: #f7e3c8;
+    --testo: #263740;
+    --testo-soft: #327168;
+    --accento: #f38e35;
+    --linea: #e76a51;
+    --font-titoli: "Averia Serif Libre", Georgia, serif;
+    --font-testo: "DM Sans", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--sfondo);
+    color: var(--testo);
+    font-family: var(--font-testo);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accento); outline-offset: 3px; }
+
+   /* ---------- Intestazione ---------- */
+  header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .logo {
+    font-family: var(--font-titoli);
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { text-decoration: none; color: var(--testo-soft); }
+  nav a:hover { color: var(--accento); }
+
+  /* ---------- Titolo principale ---------- */
+  .intro {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3.5rem;
+  }
+  .intro h1 {
+    font-family: var(--font-titoli);
+    font-weight: 200;
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1.05;
+    max-width: 16ch;
+  }
+  .intro h2 {
+    font-family: var(--font-titoli);
+    font-weight: 200;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.05;
+    max-width: 24ch;
+  }
+  .intro p {
+    margin-top: 1.5rem;
+    max-width: 46ch;
+    color: var(--testo-soft);
+  }
+
+  /* ---------- Galleria ---------- */
+  .galleria {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    display: grid;          /* griglia: tutte le foto allineate in righe */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2.5rem 1.5rem;     /* spazio tra righe e colonne */
+  }
+  .foto {
+    width: 100%;
+    display: block;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+  }
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pezzo h1 {
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: 1.2rem;
+    margin-top: 0.8rem;
+  }
+  .pezzo p {
+    font-size: 0.9rem;
+    color: var(--testo-soft);
+  }
+
+  /* ---------- Filtri per categoria ---------- */
+  .filtri {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .filtri button {
+    font: inherit;
+    color: var(--testo);
+    background: transparent;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    padding: 0.35rem 1.1rem;
+    cursor: pointer;
+  }
+  .filtri button:hover { border-color: var(--accento); }
+  .filtri button:focus-visible { outline: 2px solid var(--accento); outline-offset: 3px; }
+  .filtri button[aria-pressed="true"] {
+    background: var(--accento);
+    border-color: var(--accento);
+    color: #fff;
+  }
+
+  /* ---------- Contatti ---------- */
+  footer {
+    border-top: 1px solid var(--linea);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--testo-soft);
+  }
+  footer a { color: var(--accento); }
+
+  .felce {
+    position: absolute;
+    right: 0;
+    top: 120px;
+    width: 500px;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.5;
+  }
+
+  .sole {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 400px;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Laboratorio Del Sole</a>
+  <nav>
+    <a href="#contatti">Contatti</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <h1>Gioielli fatti a mano,</h1>
+  <h2>con pazienza e amore</h2>
+  <p>Anelli, orecchini e collane realizzati in rame e pietre dure con tecnica wire: ognuno un pezzo unico.</p>
+</section>
+
+<nav class="filtri" aria-label="Categorie">
+  <button type="button" data-filtro="tutti" aria-pressed="true">Tutti</button>
+  <button type="button" data-filtro="anelli" aria-pressed="false">Anelli</button>
+  <button type="button" data-filtro="orecchini" aria-pressed="false">Orecchini</button>
+  <button type="button" data-filtro="collane" aria-pressed="false">Collane</button>
+  <button type="button" data-filtro="bracciali" aria-pressed="false">Bracciali</button>
+  <button type="button" data-filtro="altro" aria-pressed="false">Altro</button>
+</nav>
+
+<main class="galleria" id="collezione">
+  <img class="felce" src="felce bianca.jpg" alt="" aria-hidden="true">
+  <img class="sole" src="sole bianco alto sinistra.png" alt="" aria-hidden="true">
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="pecora">
+    <div class="foto"><img src="foto/ciondolo serpente.jpeg" alt="Ciondolo serpente"></div>
+    <h1>Ciondolo Serpente</h1>
+    <p>Con testa verde</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="orecchini" data-sessione="panna">
+    <div class="foto"><img src="foto/orecchini goccia.JPG" alt="Orecchini goccia"></div>
+    <h1>Orecchini a Goccia</h1>
+    <p>Con pietrine verde scuro</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo fiore.JPG" alt="Ciondolo Fiore"></div>
+    <h1>Ciondolo Fiore</h1>
+    <p>Con pietra viola</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane">
+    <div class="foto"><img src="foto/ciondolo fiocco di neve.jpeg" alt="Ciondolo fiocco di neve"></div>
+    <h1>Ciondolo Fiocco di neve</h1>
+    <p>Con pietra ghiaccio</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="verde">
+    <div class="foto"><img src="foto/ciondolo croce spirali.jpeg" alt="Ciondolo croce con spirali"></div>
+    <h1>Ciondolo Croce</h1>
+    <p>Decorato con spirali</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="bracciali" data-sessione="cielo">
+    <div class="foto"><img src="foto/bracciale onde.jpeg" alt="Bracciale onde"></div>
+    <h1>Bracciale Onde</h1>
+    <p>Rigido ed elastico, disponibile in diverse misure</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo ovale.JPG" alt="Ciondolo ovale"></div>
+    <h1>Ciondolo ovale piccolo</h1>
+    <p>Con pietra verde e arancio</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="orecchini" data-sessione="panna">
+    <div class="foto"><img src="foto/orecchini fiore.JPG" alt="Orecchini fiori"></div>
+    <h1>Orecchini con Fiori Rossi</h1>
+    <p>Colorati e leggeri</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="orecchini">
+    <div class="foto"><img src="foto/orecchini chiavi.jpg" alt="Orecchini chiavi"></div>
+    <h1>Orecchini Chiavi</h1>
+    <p>whimsy</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="orecchini" data-sessione="verde">
+    <div class="foto"><img src="foto/orecchini corno.jpeg" alt="Orecchini corno"></div>
+    <h1>Orecchini in Corno</h1>
+    <p>Con pendenti in corno di renna</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="orecchini" data-sessione="marrone">
+    <div class="foto"><img src="foto/orecchini punte.jpeg" alt="Orecchini a spirale"></div>
+    <h1>Orecchini a Spirale</h1>
+    <p>Un principio di stella</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="orecchini" data-sessione="marrone">
+    <div class="foto"><img src="foto/orecchini modulari.jpeg" alt="Orecchini modulari"></div>
+    <h1>Orecchini Modulari</h1>
+    <p>Con pietra azzurra</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="bracciali" data-sessione="verde">
+    <div class="foto"><img src="foto/bracciale occhio.jpeg" alt="Bracciale occhio"></div>
+    <h1>Bracciale Decorato con Pietra</h1>
+    <p>Con turchese</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="blu">
+    <div class="foto"><img src="foto/ciondolo libellula.jpeg" alt="Ciondolo libellula"></div>
+    <h1>Ciondolo Libellula</h1>
+    <p>blu</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="blu">
+    <div class="foto"><img src="foto/ciondolo elefante.jpeg" alt="Ciondolo elefante"></div>
+    <h1>Ciondolo Elefante</h1>
+    <p>boh</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo camaleonte.JPG" alt="Ciondolo camaleonte"></div>
+    <h1>Ciondolo Camaleonte</h1>
+    <p>blu</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo croce con pietra.JPG" alt="Ciondolo croce pietra"></div>
+    <h1>Ciondolo Croce</h1>
+    <p>Con pietra blu e arancio</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo farfalla.JPG" alt="Ciondolo farfalla"></div>
+    <h1>Ciondolo Farfalla</h1>
+    <p>buh</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo albero.JPG" alt="Ciondolo albero"></div>
+    <h1>Ciondolo Albero</h1>
+    <p>Albero nero con foglioline verdi</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo goccia.JPG" alt="Ciondolo goccia"></div>
+    <h1>Ciondolo Goccia</h1>
+    <p>Con turchese</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo quadrifoglio.JPG" alt="Ciondolo quadrifoglio"></div>
+    <h1>Ciondolo Quadrifoglio</h1>
+    <p>buh</p>
+  </figure>
+
+  <figure class="pezzo" data-categoria="collane" data-sessione="panna">
+    <div class="foto"><img src="foto/ciondolo sole.jpg" alt="Ciondolo sole"></div>
+    <h1>Ciondolo Sole</h1>
+    <p>foto da rifare totalmente</p>
+  </figure>
+
+</main>
+
+<footer id="contatti">
+  <span> Noemi · Laboratorio Del Sole </span>
+  <a href="mailto:ciao@esempio.it">ciao@esempio.it</a>
+</footer>
+
+<script>
+  const bottoni = document.querySelectorAll('.filtri button');
+  const pezzi = Array.from(document.querySelectorAll('.pezzo'));
+
+  function mostra(scelta) {
+    const visibili = pezzi.filter(function (p) {
+      return scelta === 'tutti' || p.dataset.categoria === scelta;
+    });
+    pezzi.forEach(function (p) { p.hidden = !visibili.includes(p); });
+
+    // Raggruppa per sessione: le foto senza sessione vanno insieme in "varie"
+    const gruppi = {};
+    visibili.forEach(function (p) {
+      const s = p.dataset.sessione || 'varie';
+      (gruppi[s] = gruppi[s] || []).push(p);
+    });
+
+    // Ogni foto prende una posizione in base a quanto è avanti nel suo gruppo,
+    // così i gruppi si distribuiscono in modo uniforme
+    const chiavi = new Map();
+    Object.values(gruppi).forEach(function (g) {
+      g.forEach(function (p, i) { chiavi.set(p, (i + 0.5) / g.length); });
+    });
+
+    visibili
+      .sort(function (a, b) { return chiavi.get(a) - chiavi.get(b); })
+      .forEach(function (p, i) { p.style.order = i; });
+  }
+
+  bottoni.forEach(function (b) {
+    b.addEventListener('click', function () {
+      bottoni.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      mostra(b.dataset.filtro);
+    });
+  });
+
+  mostra('tutti');   // ordina subito all'apertura della pagina
+</script>
+
+</body>
+</html>
